@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bakes & Delights </title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf3;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin: 25px 0;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: rgba(255, 250, 243, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary { background: linear-gradient(45deg, #ff6b81, #ff85a1); }
+    .btn-secondary { background: linear-gradient(45deg, #6c757d, #868e96); }
+    .btn-danger { background: linear-gradient(45deg, #ff4757, #ff6b81); }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 25px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5em;
+      color: #000;
+      background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(255, 182, 193, 0.5);
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.8;
+      font-size: 1.15em;
+      color: #444;
+    }
+
+    .hero-img {
+      display: block;
+      margin: 40px auto;
+      width: 85%;
+      max-width: 900px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+      animation: floatImage 5s ease-in-out infinite alternate;
+    }
+
+    .hero-img:hover { transform: scale(1.05); }
+
+    @keyframes floatImage {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: 50px auto;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      color: #c71585;
+      font-size: 2.8em;
+      border-bottom: 2px solid #ff69b4;
+      width: fit-content;
+      margin: 0 auto 25px;
+    }
+
+    h4 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8em;
+      color: #d6336c;
+      margin-top: 30px;
+    }
+
+    p {
+      line-height: 1.9;
+      font-size: 1.05em;
+      text-align: justify;
+      color: #444;
+    }
+
+    .video-description {
+      max-width: 700px;
+      margin: 20px auto;
+      text-align: center;
+      font-size: 1.05em;
+      color: #444;
+      background: #fff5f7;
+      padding: 15px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    ol { padding-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #fff3f6;
+      border-top: 2px solid rgba(255,255,255,0.5);
+      font-weight: 500;
+      color: #d6336c;
+    }
+
+    /* Smooth Modal Animation */
+    .modal {
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      position: fixed;
+      z-index: 200;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: #fff7f9;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      animation: zoomIn 0.5s ease;
+      color: #000;
+      text-align: center;
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 25px;
+      color: #d6336c;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover { color: #ff1493; transform: scale(1.2); }
+
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔘 BUTTON BAR -->
+  <div class="button-container">
+    <a href="#top" class="btn btn-primary" id="homeBtn">🏠 Home</a>
+    <a href="#steps" class="btn btn-secondary">🧁 Steps</a>
+    <button class="btn btn-danger" id="videoBtn">🎥 YouTube</button>
+  </div>
+
+  <!-- 🎥 VIDEO MODAL -->
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeVideo">&times;</span>
+      <h2>Chocolate Muffin Video</h2>
+
+      <video width="40%" controls style="border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <source src="843a6a3a-1768-436e-b464-d1d6593aca63.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-description">
+        🎬 <strong>Video Description:</strong><br><br>
+        This video showcases how delicious and irresistible <strong>chocolate muffins</strong> can be! 🍫🧁  
+        Watch how these moist, rich, and chocolate-filled treats are made — from mixing the batter to pulling warm muffins straight from the oven.  
+        Perfect for chocolate lovers and baking enthusiasts alike! 💕  
+        <br><br>
+        <em>(This video is not owned by Bakes & Delight. All credit goes to the original creator.)</em>
+      </div>
+    </div>
+  </div>
+
+  <header id="top">
+    <h1>About Bakes & Delight</h1>
+    <p>
+      Welcome to <strong>Bakes & Delight</strong> — a warm little corner where passion, friendship, and sweetness meet.  
+      We aim to make your day brighter with every bite, one pastry at a time.
+    </p>
+  </header>
+
+  <img src="557658332_1267982918348670_3857931039716076918_n.jpg" alt="About Us" class="hero-img" />
+
+  <section data-animate>
+    <h2>Our Story</h2>
+    <p>
+      Rohan and their friends — Lloyd, Trisha, Jonifer, Franciss, Mae, Marian, Renz, and Abejan —  
+      began <strong>Bakes & Delight</strong> as a humble baking stall in Manila. Their soft, rich muffins, made with love and fresh ingredients, quickly became a hit.  
+      Through passion and perseverance, they turned small beginnings into a beloved brand — spreading joy, one pastry at a time.
+    </p>
+
+    <h4>🌟 Vision</h4>
+    <p>To become the go-to brand for comforting, joy-filled pastries that bring people together and create heartwarming memories.</p>
+
+    <h4>💗 Mission</h4>
+    <p>Deliver comfort, delight, and unforgettable flavor in every bite — exclusively at <strong>Bakes & Delight</strong>.</p>
+  </section>
+
+  <section id="steps" data-animate>
+    <h2>Steps in Bakes & Delight</h2>
+    <p>
+      Every creation at <strong>Bakes & Delight</strong> follows a careful process — a blend of art, science, and love:
+    </p>
+    <ol>
+      <li><strong>Planning & Preparation:</strong> Choosing recipes, sourcing the best ingredients, and organizing the kitchen.</li>
+      <li><strong>Mixing & Measuring:</strong> Balancing flavor, texture, and aroma with precise care.</li>
+      <li><strong>Baking with Love:</strong> Watching each tray rise to golden perfection.</li>
+      <li><strong>Decorating & Finishing Touches:</strong> Every detail is hand-finished to perfection.</li>
+      <li><strong>Packaging & Delivery:</strong> Wrapped beautifully to bring a smile to every customer’s face.</li>
+    </ol>
+  </section>
+
+  <!-- 🎞️ ADDED VIDEO SECTION -->
+  <section data-animate>
+    <h2>Our Video Explanation</h2>
+    <p style="text-align:center;">
+      🍰✨
+    </p>
+
+    <video controls width="70%" style="display:block; margin:30px auto; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.3);">
+      <source src="AQMIAWiJBWEHpddh1fnOLbF-_9q6__qFJBBDA_7LcOvwvV48fgqZFUD9z9KEGzYZ1DodNWdX5As4QemzDe6IJEXU.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- 📞 CONTACT SECTION -->
+  <section data-animate id="contact">
+    <h2>Contact Us</h2>
+    <p style="text-align:center;">
+      📧 <strong>Email us:</strong><br>
+      <a href="mailto:johnlloydcardante0@gmail.com?subject=Inquiry%20from%20Bakes%20%26%20Delight%20Website"
+         style="color:#d6336c; font-weight:bold; text-decoration:none;">
+        johnlloydcardante0@gmail.com
+      </a>
+    </p>
+
+    <p style="text-align:center; margin-top:20px;">
+      📱 <strong>Call or Text:</strong><br>
+      <a href="tel:+639702147266" style="color:#d6336c; font-weight:bold; text-decoration:none;">
+        +63 970 214 7266
+      </a>
+    </p>
+
+    <div style="text-align:center; margin-top:25px;">
+      <button id="copyEmail" class="btn btn-secondary" style="border-radius:30px;">📋 Copy Email</button>
+      <p id="copyMsg" style="color:#28a745; font-size:0.95em; margin-top:10px; display:none;">
+        ✅ Email copied to clipboard!
+      </p>
+    </div>
+  </section>
+
+  <section style="text-align:center;">
+    <a href="#top" class="btn btn-primary">&larr; Back to Home</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Bakes & Delight | Made with 💕 in Manila</p>
+  </footer>
+
+  <script>
+    // Animate sections on scroll
+    const elements = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    elements.forEach(el => observer.observe(el));
+
+    // Modal smooth show/hide
+    const videoBtn = document.getElementById('videoBtn');
+    const videoModal = document.getElementById('videoModal');
+    const closeVideo = document.getElementById('closeVideo');
+
+    videoBtn.onclick = () => videoModal.classList.add('show');
+    closeVideo.onclick = () => videoModal.classList.remove('show');
+    window.onclick = (e) => { if (e.target === videoModal) videoModal.classList.remove('show'); };
+
+    // Smooth scroll for Home button
+    document.getElementById('homeBtn').addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Copy email to clipboard
+    const copyEmailBtn = document.getElementById('copyEmail');
+    const copyMsg = document.getElementById('copyMsg');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('johnlloydcardante0@gmail.com').then(() => {
+        copyMsg.style.display = 'block';
+        setTimeout(() => { copyMsg.style.display = 'none'; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
